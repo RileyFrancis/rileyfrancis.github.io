@@ -1,8 +1,14 @@
 # frozen_string_literal: true
 
-# Builds the /cv/ page and the downloadable PDF from the LaTeX resume in _cv/.
+# Builds the /cv/ page and the downloadable PDF from the LaTeX resume, which
+# lives in its own Git repository (see `latex_cv` in _config.yml).
 #
-# 1. Parses _cv/resume.tex into site.data["cv"], which cv.html renders. Only
+# 0. Fetches the configured branch into .jekyll-cache, once per Jekyll run
+#    (restart `jekyll serve` to pick up newly pushed changes). If the fetch
+#    fails, a local build reuses the last copy; CI fails instead, so an
+#    outdated resume is never deployed unnoticed.
+#
+# 1. Parses resume.tex into site.data["cv"], which cv.html renders. Only
 #    the small subset of LaTeX the resume class uses is understood: rSection
 #    environments; entries made of `\\`-separated lines, each split by \hfill
 #    into a left and right part; itemize bullets; one tabular of skills; and
@@ -17,11 +23,13 @@
 #    LaTeX error fails the build so a broken resume is never deployed.
 #
 # The website hooks \webonly, \weblink and \private are defined in
-# _cv/resume.cls, which makes the PDF ignore them.
+# the resume's resume.cls, which makes the PDF ignore them.
 #
-# Config (_config.yml), all optional:
+# Config (_config.yml):
 #   latex_cv:
-#     source: _cv/resume.tex
+#     repo: https://github.com/RileyFrancis/Resume # omit to use a local file
+#     branch: cv
+#     source: resume.tex # path within the repo (or this site, without `repo`)
 #     pdf: assets/Riley_Francis_Resume.pdf
 
 require "cgi"
@@ -36,18 +44,54 @@ module LatexCv
 
     def generate(site)
       config = site.config["latex_cv"] || {}
-      tex_path = site.in_source_dir(config["source"] || "_cv/resume.tex")
+      root = config["repo"] ? Checkout.fetch(site, config["repo"], config["branch"] || "main") : site.source
+      tex_path = File.join(root, config["source"] || "resume.tex")
       pdf_rel = config["pdf"] || "assets/Riley_Francis_Resume.pdf"
 
-      unless File.exist?(tex_path)
-        Jekyll.logger.warn "LaTeX CV:", "#{tex_path} not found; skipping /cv/ data"
-        return
-      end
+      raise Jekyll::Errors::FatalException, "LaTeX CV: #{tex_path} not found" unless File.exist?(tex_path)
 
       data = Parser.new(File.read(tex_path), baseurl: site.baseurl.to_s).parse
       data["pdf_url"] = PdfBuilder.new(site, tex_path, pdf_rel).build
       site.data["cv"] = data
     end
+  end
+
+  # A shallow copy of the resume repository's branch, kept in .jekyll-cache.
+  module Checkout
+    @fetched = {}
+
+    # Returns the checkout's path.
+    def self.fetch(site, repo, branch)
+      @fetched[[repo, branch]] ||= begin
+        key = Digest::SHA256.hexdigest("#{repo} #{branch}")[0, 12]
+        dir = site.in_source_dir(".jekyll-cache", "latex-cv", "source-#{key}")
+        update(dir, repo, branch)
+        dir
+      end
+    end
+
+    def self.update(dir, repo, branch)
+      FileUtils.mkdir_p(dir)
+      git(dir, "init", "--quiet") unless File.directory?(File.join(dir, ".git"))
+      log, ok = git(dir, "fetch", "--quiet", "--depth=1", repo, "refs/heads/#{branch}")
+      log, ok = git(dir, "checkout", "--quiet", "--force", "--detach", "FETCH_HEAD") if ok
+      commit, has_copy = git(dir, "rev-parse", "--short", "--verify", "--quiet", "HEAD")
+
+      if ok
+        Jekyll.logger.info "LaTeX CV:", "using #{repo} (#{branch}) at #{commit.strip}"
+      elsif has_copy && !ENV["CI"]
+        Jekyll.logger.warn "LaTeX CV:", "couldn't fetch #{repo} (#{branch}); using the last copy, #{commit.strip}"
+      else
+        raise Jekyll::Errors::FatalException, "LaTeX CV: couldn't fetch #{repo} (#{branch}):\n#{log}"
+      end
+    end
+
+    def self.git(dir, *args)
+      log, status = Open3.capture2e({ "GIT_TERMINAL_PROMPT" => "0" }, "git", *args, chdir: dir)
+      [log, status.success?]
+    end
+
+    private_class_method :update, :git
   end
 
   # Compiles the public PDF into .jekyll-cache and registers it as a static file.

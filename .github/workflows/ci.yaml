@@ -8,7 +8,7 @@ jobs:
     name: script/cibuild
     steps:
       - uses: actions/checkout@v2
-      # The CV page and PDF are compiled from _cv/resume.tex during the build.
+      # The CV page and PDF are compiled from the Resume repo's LaTeX during the build.
       - name: Install LaTeX
         run: |
           sudo apt-get update

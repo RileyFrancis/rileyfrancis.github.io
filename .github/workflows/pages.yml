@@ -1,7 +1,7 @@
 # Builds and deploys the site to GitHub Pages.
 #
 # The site needs its own build (rather than GitHub Pages' built-in Jekyll)
-# because _plugins/latex_cv.rb generates /cv/ and the PDF from _cv/resume.tex,
+# because _plugins/latex_cv.rb generates /cv/ and the PDF from the Resume repo,
 # and the built-in build doesn't run custom plugins or have LaTeX installed.
 # Requires Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 name: Deploy to GitHub Pages
@@ -9,6 +9,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Pick up resume changes pushed to the Resume repo. For an immediate update,
+  # run this workflow by hand from the Actions tab.
+  schedule:
+    - cron: "17 9 * * *"
   workflow_dispatch:
 
 permissions:

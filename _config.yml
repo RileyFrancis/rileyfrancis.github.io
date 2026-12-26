@@ -9,6 +9,12 @@ baseurl: ""
 
 author: Riley Francis
 
+# Where the CV page and PDF come from; fetched by _plugins/latex_cv.rb.
+latex_cv:
+  repo: https://github.com/RileyFrancis/Resume
+  branch: cv
+  source: resume.tex
+
 # Public profiles, listed in the home page's structured data
 # (_includes/structured-data.html).
 profiles:
