@@ -3,11 +3,26 @@
 
 require "w3c_validators"
 
+# The checker is a remote W3C service. An outage there says nothing about our
+# HTML, so warn and move on; real validation errors still fail.
+SERVICE_ERRORS = [
+  W3CValidators::ValidatorUnavailable, W3CValidators::ParsingError, JSON::ParserError,
+  Net::ProtocolError, Net::OpenTimeout, Net::ReadTimeout, SocketError, SystemCallError, OpenSSL::SSL::SSLError
+].freeze
+
+def check(path)
+  W3CValidators::NuValidator.new.validate_file(path)
+rescue *SERVICE_ERRORS => e
+  prefix = ENV["GITHUB_ACTIONS"] ? "::warning::" : "WARNING: "
+  puts "#{prefix}W3C validator unavailable, HTML not validated (#{e.class}: #{e.message.strip})"
+end
+
 def validate(file)
   puts "Checking #{file}..."
 
   path = File.expand_path "../_site/#{file}", __dir__
-  results = W3CValidators::NuValidator.new.validate_file(path)
+  results = check(path)
+  return if results.nil?
 
   return puts "Valid!" if results.errors.empty?
 

@@ -1,6 +1,7 @@
 {% if site.google_analytics %}
   <!-- Google Analytics 4 (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+  {%- comment -%} Google changes this file, so it can't carry an SRI hash; skip that check. {%- endcomment %}
+  <script data-proofer-ignore async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}

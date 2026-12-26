@@ -403,7 +403,7 @@ permalink: /courses/
 
 <br><br>
 <h2 class="school2">
-  <t id="uoe">University of Edinburgh</t>
+  <span id="uoe">University of Edinburgh</span>
   <span class="seal-box">
     <img src="{{ '/assets/img/uoe_seal.png' | relative_url }}" class="seal seal-uoe" alt="University of Edinburgh seal">
   </span>

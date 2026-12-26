@@ -3,7 +3,8 @@
 set -e
 
 bundle exec jekyll build
-bundle exec htmlproofer ./_site --check-html --check-sri --url-ignore "/linkedin\.com/" --internal-domains "rileyfrancis.github.io"
+# --only-4xx: fail on dead links, not on other sites timing out or erroring.
+bundle exec htmlproofer ./_site --check-html --check-sri --only-4xx --url-ignore "/linkedin\.com/" --internal-domains "rileyfrancis.github.io"
 bundle exec rubocop -D --config .rubocop.yml
 bundle exec script/validate-html
 gem build jekyll-theme-minimal.gemspec

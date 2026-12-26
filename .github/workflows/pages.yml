@@ -24,6 +24,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Normally takes 1-2 minutes; a hung run would block later deploys.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Install LaTeX
