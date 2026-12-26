@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Projects
+description: Projects by Riley Francis, including autonomous navigation for legged robots with SLAM and reinforcement learning, and the Bag of Holding tabletop RPG app.
 permalink: /projects/
 ---
 
@@ -17,7 +18,7 @@ My senior design group members included myself, [Martha Condori](https://www.lin
   <div class="carousel-track-wrapper">
     <div class="carousel-track">
       <div class="carousel-slide">
-        <img src="{{ '/assets/img/sdp_team_photo.jpeg' | relative_url }}" alt="A SLAM map of a floor in UConn's ITE building."/>
+        <img src="{{ '/assets/img/sdp_team_photo.jpeg' | relative_url }}" alt="Riley Francis's senior design project team."/>
       </div>
       <div class="carousel-slide">
         <img src="{{ '/assets/img/ITE_map_SLAM.png' | relative_url }}" alt="A SLAM map of a floor in UConn's ITE building."/>

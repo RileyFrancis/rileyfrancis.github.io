@@ -3,6 +3,7 @@ _site
 Gemfile.lock
 *.gem
 .jekyll-cache
+.bundle
 
 # LaTeX build output if the resume is compiled by hand inside _cv/ (the site
 # build compiles into .jekyll-cache instead)

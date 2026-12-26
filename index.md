@@ -1,6 +1,7 @@
 ---
 layout: home
-title: Home
+title: Riley Francis
+description: Riley Francis is a computer science and pure mathematics student at the University of Connecticut, interested in robotics and AI.
 ---
 
 <img class="home-photo" src="{{ '/assets/img/cropped_circle_image.png' | relative_url }}" alt="Riley Francis portrait" />
@@ -13,7 +14,7 @@ title: Home
 </p>
 
 <p class="home-bio">
-  Hi there, I'm Riley! I'm an undergraduate student at the University of Connecticut studying computer science and pure mathmatics. I have strong interests in robotics and AI. 
+  Hi there, I'm Riley! I'm an undergraduate student at the University of Connecticut studying computer science and pure mathematics. I have strong interests in robotics and AI. 
 
   Outside of my studies, I love hiking and skiing and mountain biking! You'll always find me tinkering with some sort of project.
 </p>

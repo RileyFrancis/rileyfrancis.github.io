@@ -1,8 +1,44 @@
 title: Riley Francis
 description: Hi there, I'm Riley! I'm studying Computer Science and Mathematics at the University of Connecticut.
+tagline: Computer Science & Mathematics at UConn
 google_analytics: G-Z2E75Y9GLT
 theme: jekyll-theme-minimal
 
 url: "https://rileyfrancis.github.io"
-baseurl: ""   
+baseurl: ""
 
+author: Riley Francis
+
+# Public profiles, listed in the home page's structured data
+# (_includes/structured-data.html).
+profiles:
+  - https://github.com/RileyFrancis
+  - https://www.linkedin.com/in/rileyfrancis314
+  - https://youtube.com/@RileyFrancis_0
+
+defaults:
+  # Preview image for shared links; a page can override it with its own `image`.
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image:
+        path: /assets/img/cropped_circle_image.png
+        width: 589
+        height: 590
+        alt: Riley Francis portrait
+      twitter:
+        card: summary # small card; the portrait is square
+  # Standalone demo that nothing links to yet; delete this block to list it.
+  - scope:
+      path: asl-demo.html
+    values:
+      sitemap: false
+
+# Repo files that shouldn't be published (or indexed) as part of the site.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - LICENSE
+  - script/
+  - jekyll-theme-minimal.gemspec

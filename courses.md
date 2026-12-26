@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Courses
+description: Computer science, mathematics, and other courses Riley Francis has taken at the University of Connecticut and the University of Edinburgh.
 permalink: /courses/
 ---
 

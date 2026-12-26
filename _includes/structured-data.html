@@ -1,0 +1,24 @@
+{%- comment -%}
+  schema.org description of who this site is about, for search engines.
+  Used by _layouts/home.html only; profile links come from _config.yml.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ '/' | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.author | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ page.image.path | absolute_url | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Connecticut",
+      "url": "https://uconn.edu"
+    },
+    "sameAs": {{ site.profiles | jsonify }}
+  }
+}
+</script>
