@@ -37,6 +37,7 @@ Standard Jekyll layout, minimal customization:
 
 ## Working in this repo
 
+- **Never commit or push anything yourself**, in this repo or any other (including the Resume repo). Leave changes uncommitted in the working tree and tell Riley what's ready to commit.
 - To change the CV, edit `resume.tex` in the Resume repo (`cv` branch) — never `cv.html` or a generated file. Keep the normal (non-`\webonly`) content within one page in the PDF.
 - When editing project/course content, prefer editing the Markdown files directly (`projects.md`, `courses.md`) — the inline HTML/JS blocks in them are part of the page content, not shared includes.
 - Site-wide layout/nav/footer changes go in `_layouts/` and `_includes/`; all visual style — shared or page-specific — belongs in `_sass/` partials imported from `assets/css/style.scss`, not inline in the Markdown.
